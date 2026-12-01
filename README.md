@@ -71,9 +71,15 @@ The site stores announcements as Quill editor HTML, so it is converted back to
 Discord markdown (`ce_announce/markdown.py`), mirroring how the site renders it:
 
 * Each `<p>` is one line (Quill paragraphs have no margin); empty paragraphs
-  are blank lines. Lists use Quill's `ql-indent-N` nesting, and a blank line
-  follows each list because Discord would otherwise merge the next line into
-  the last item.
+  are blank lines.
+* **Lists:** Quill writes nesting as a flat run of separate `<ol>`/`<ul>`
+  blocks with `ql-indent-N` classes, and allows levels to be skipped. Discord
+  only nests a list that starts unindented and goes one level deeper at a
+  time, and it renumbers a bullet that follows a numbered item. So adjacent
+  lists are merged, each item's level is its number of actual ancestors (a
+  0 → 2 jump becomes 0 → 1), and a blank line starts a new list only where a
+  top-level item switches between numbered and bulleted. Top-level numbering
+  carries on across those breaks (Quill restarts every `<ol>` at 1).
 * **1×1 spacer images** (pasted from Word/Outlook, invisible on the site) are
   removed. An `<img>` that is only a paragraph's content still leaves the blank
   line it occupies on the site.
@@ -88,9 +94,14 @@ Discord markdown (`ce_announce/markdown.py`), mirroring how the site renders it:
 * Descriptions over Discord's 4096 character limit are cut at a line boundary
   (closing any open formatting) and end with a link to the full announcement.
   The image and attachment lists are always kept.
-* Links: tracking redirects (`l.facebook.com/l.php`, `google.com/url`) are
-  unwrapped, and links whose label is itself a URL show that URL, since Discord
-  does not render masked links with URL labels.
+* **Formatting:** runs that touch (`<strong>a</strong><strong>b</strong>`)
+  are merged or kept apart, since Discord misreads `**a****b**`. Formatting
+  around a whole link goes outside it (`**[text](url)**`).
+* **Links:** tracking redirects (`l.facebook.com/l.php`, `google.com/url`) are
+  unwrapped. Discord does not render masked links whose label is a URL, so
+  those show the real destination as a plain URL. Discord auto-links a URL up
+  to the next whitespace, so a space is inserted after one when it would
+  otherwise swallow the following text or `**`.
 
 ## Layout
 
