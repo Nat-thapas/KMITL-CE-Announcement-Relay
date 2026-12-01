@@ -1,0 +1,34 @@
+# Copy to config.toml and edit. Relative paths are resolved against this file.
+
+[source]
+base_url = "https://www.ce.kmitl.ac.th"
+request_timeout = 30           # seconds, for both the CE site and Discord
+
+[discord]
+color = 0xF6871F               # embed accent colour
+icon_url = "https://static.natthapas.dev/CE-logo.png"   # small icon next to the author
+# username = "CE Announcements"  # override the webhook's display name
+# avatar_url = "https://..."     # override the webhook's avatar
+
+[state]
+path = "state.db"              # SQLite file; override with $CE_ANNOUNCE_STATE
+
+# Defaults for every webhook; each [[webhooks]] entry can override them.
+[defaults]
+backfill = 0                   # on first run, also post the N most recent announcements (0 = none)
+max_posts_per_run = 10         # cap per run; the rest go out on the next run
+edit_window_days = 7           # edit Discord messages when announcements from the last N days change (0 = off)
+
+[[webhooks]]
+name = "test"
+# Keep the secret out of this file by reading it from the environment...
+url_env = "CE_WEBHOOK_TEST"
+# ...or put it here directly (then don't commit this file):
+# url = "https://discord.com/api/webhooks/<id>/<token>"
+# For a forum channel thread append ?thread_id=<id> to the URL.
+
+# [[webhooks]]
+# name = "main"
+# url_env = "CE_WEBHOOK_MAIN"
+# backfill = 3
+# enabled = false

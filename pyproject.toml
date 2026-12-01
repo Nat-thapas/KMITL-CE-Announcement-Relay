@@ -1,0 +1,28 @@
+[project]
+name = "ce-announce"
+version = "2.0.0"
+description = "Relay CE KMITL announcements to Discord webhooks"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31",
+    "beautifulsoup4>=4.12",
+    # The converter subclasses markdownify internals, so stay on 1.x.
+    "markdownify>=1.2,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+ce-announce = "ce_announce.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["ce_announce"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
