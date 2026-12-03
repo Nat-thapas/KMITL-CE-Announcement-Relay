@@ -6,7 +6,7 @@ request_timeout = 30           # seconds, for both the CE site and Discord
 
 [discord]
 color = 0xF6871F               # embed accent colour
-icon_url = "https://static.natthapas.dev/CE-logo.png"   # small icon next to the author
+icon_url = "https://raw.githubusercontent.com/Nat-thapas/KMITL-CE-Announcement-Relay/refs/heads/main/assets/CE-logo.png"   # small icon next to the author
 # username = "CE Announcements"  # override the webhook's display name
 # avatar_url = "https://..."     # override the webhook's avatar
 
